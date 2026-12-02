@@ -7585,13 +7585,11 @@ iframe {
   min-width: 0 !important;
 }
 
-.career-pathways-inner .card-pager {
+.career-pathways-inner--stacked .career-pathways-cards {
   width: 100%;
-  max-width: 100%;
-  padding: 0 48px;
-  margin-top: 0.75rem;
+  margin-top: 0.25rem;
 }
-.career-pathways-inner .career-pathway-card {
+.career-pathways-inner--stacked .career-pathway-card {
   height: 100%;
 }
 

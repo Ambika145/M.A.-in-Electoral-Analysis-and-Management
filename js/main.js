@@ -321,6 +321,5 @@
     initHeroApply();
     initCardPager('audiencePager');
     initCardPager('whyChoosePager');
-    initCardPager('careerPager');
   });
 })();

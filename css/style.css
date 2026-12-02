@@ -7161,7 +7161,7 @@ iframe {
   margin: 0 auto !important;
 }
 
-.why-choose-card {
+.why-choose-grid > .why-choose-card {
   flex: 1 1 calc(33.333% - 16px) !important;
   max-width: calc(33.333% - 16px) !important;
   min-width: 240px !important;
@@ -7169,7 +7169,7 @@ iframe {
 }
 
 @media screen and (max-width: 1199px) and (min-width: 768px) {
-  .why-choose-card {
+  .why-choose-grid > .why-choose-card {
     flex: 1 1 calc(50% - 14px) !important;
     max-width: calc(50% - 14px) !important;
   }
@@ -7547,9 +7547,23 @@ iframe {
 .why-choose-cards-wrap .card-pager {
   max-width: 100%;
   overflow: hidden;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+.why-choose-cards-wrap .card-pager--dots-only .card-pager-arrow {
+  display: none !important;
 }
 .why-choose-cards-wrap .card-pager-viewport {
   width: 100% !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.why-choose-cards-wrap .card-pager-page {
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
 }
 .why-choose-cards-wrap .why-choose-card {
   max-width: none !important;
@@ -7557,9 +7571,18 @@ iframe {
   width: auto !important;
   flex: none !important;
   box-sizing: border-box !important;
+  height: 100%;
 }
 .why-choose-cards-wrap .card-pager-page > .why-choose-card {
   width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+}
+.why-choose-cards-wrap .card-pager-page--pair > .why-choose-card {
+  flex: 0 1 calc((100% - 32px) / 3) !important;
+  width: calc((100% - 32px) / 3) !important;
+  max-width: calc((100% - 32px) / 3) !important;
+  min-width: 0 !important;
 }
 
 .career-pathways-inner .card-pager {

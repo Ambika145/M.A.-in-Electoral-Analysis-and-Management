@@ -7605,7 +7605,8 @@ iframe {
   width: auto !important;
   flex: none !important;
   box-sizing: border-box !important;
-  height: 100%;
+  height: auto;
+  min-height: 0;
 }
 .why-choose-cards-wrap .card-pager-page > .why-choose-card {
   width: auto !important;
@@ -7619,7 +7620,7 @@ iframe {
   min-width: 0 !important;
 }
 
-/* Why Choose — kill mobile white gap between intro and cards */
+/* Why Choose — mobile: compact intro + cards sized to content (no stretched empty card) */
 @media screen and (max-width: 991px) {
   .why-choose-section {
     padding: 0 !important;
@@ -7663,8 +7664,14 @@ iframe {
   }
 
   .why-choose-cards-wrap .card-pager {
-    padding: 0 4px 28px !important;
+    padding: 0 4px 24px !important;
     margin: 0 !important;
+  }
+
+  .why-choose-cards-wrap .card-pager-viewport {
+    align-items: flex-start !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
   }
 
   .why-choose-cards-wrap .card-pager-page,
@@ -7673,15 +7680,22 @@ iframe {
     flex-direction: column !important;
     gap: 12px !important;
     align-items: stretch !important;
+    justify-content: flex-start !important;
+    height: auto !important;
     min-height: 0 !important;
+    max-height: none !important;
   }
 
-  .why-choose-cards-wrap .card-pager-page--pair > .why-choose-card,
-  .why-choose-cards-wrap .card-pager-page > .why-choose-card {
+  .why-choose-cards-wrap .why-choose-card,
+  .why-choose-cards-wrap .card-pager-page > .why-choose-card,
+  .why-choose-cards-wrap .card-pager-page--pair > .why-choose-card {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
     flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    align-self: stretch !important;
   }
 }
 
@@ -7692,6 +7706,12 @@ iframe {
 
   .why-choose-body {
     padding: 14px 0 24px !important;
+  }
+
+  .why-choose-card {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 20px 18px 22px !important;
   }
 }
 

@@ -7335,20 +7335,13 @@ iframe {
   }
 }
 
-/* 7) Need to know more? — heading → image → content → CTA */
+/* 7) Need to know more? — image left, heading+copy+CTA right */
 .know-more-inner {
   display: grid !important;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-  grid-template-areas:
-    "title title"
-    "media content" !important;
-  gap: clamp(24px, 3.5vw, 48px) !important;
-  align-items: start !important;
-}
-
-.know-more-title {
-  grid-area: title !important;
-  margin: 0 0 0.25rem !important;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) !important;
+  grid-template-areas: "media content" !important;
+  gap: clamp(28px, 4vw, 56px) !important;
+  align-items: center !important;
 }
 
 .know-more-media {
@@ -7360,27 +7353,31 @@ iframe {
   grid-area: content !important;
   display: flex !important;
   flex-direction: column !important;
+  align-items: flex-start !important;
   justify-content: center !important;
+  text-align: left !important;
   min-width: 0 !important;
+}
+
+.know-more-title {
+  margin: 0 0 1rem !important;
+  text-align: left !important;
+  width: 100% !important;
 }
 
 @media screen and (max-width: 991px) {
   .know-more-inner {
     grid-template-columns: 1fr !important;
     grid-template-areas:
-      "title"
       "media"
       "content" !important;
     gap: 20px !important;
   }
 
-  .know-more-media {
-    order: unset !important;
-  }
-
+  .know-more-content,
   .know-more-title {
-    text-align: left !important;
-    margin-bottom: 0 !important;
+    text-align: center !important;
+    align-items: center !important;
   }
 }
 
@@ -7393,7 +7390,8 @@ iframe {
   position: relative;
   max-width: 1180px;
   margin: 0 auto;
-  padding: 0 52px;
+  padding: 0 52px 36px;
+  overflow: hidden;
 }
 
 .card-pager-viewport {
@@ -7411,28 +7409,74 @@ iframe {
 .card-pager-viewport::-webkit-scrollbar { display: none; }
 
 .card-pager-page {
-  flex: 0 0 100%;
-  width: 100%;
-  min-width: 100%;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  flex: 0 0 100% !important;
+  flex-shrink: 0 !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 16px !important;
   scroll-snap-align: start;
   scroll-snap-stop: always;
-  box-sizing: border-box;
+  box-sizing: border-box !important;
   align-items: stretch;
+  padding: 4px 2px;
 }
 
 .card-pager-page--pair {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
+  display: flex !important;
+  justify-content: center !important;
+  gap: 16px !important;
+  grid-template-columns: none !important;
 }
 
 .card-pager-page--pair > * {
-  flex: 0 1 calc((100% - 32px) / 3);
-  width: calc((100% - 32px) / 3);
-  max-width: calc((100% - 32px) / 3);
+  flex: 0 1 calc((100% - 32px) / 3) !important;
+  width: calc((100% - 32px) / 3) !important;
+  max-width: calc((100% - 32px) / 3) !important;
+  min-width: 0 !important;
+}
+
+.card-pager-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.card-pager-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.card-pager-dot.active {
+  width: 26px;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.audience-section .card-pager-dot {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.audience-section .card-pager-dot.active {
+  background: #fff;
+}
+
+.why-choose-section .card-pager-dot {
+  background: rgba(26, 35, 126, 0.28);
+}
+
+.why-choose-section .card-pager-dot.active {
+  background: #1a237e;
 }
 
 .card-pager-arrow {
@@ -7488,12 +7532,22 @@ iframe {
   line-height: 1.3;
 }
 
-.why-choose-cards-wrap .card-pager { max-width: 100%; }
+.why-choose-cards-wrap .card-pager {
+  max-width: 100%;
+  overflow: hidden;
+}
+.why-choose-cards-wrap .card-pager-viewport {
+  width: 100% !important;
+}
 .why-choose-cards-wrap .why-choose-card {
   max-width: none !important;
   min-width: 0 !important;
   width: auto !important;
   flex: none !important;
+  box-sizing: border-box !important;
+}
+.why-choose-cards-wrap .card-pager-page > .why-choose-card {
+  width: auto !important;
 }
 
 .career-pathways-inner .card-pager {

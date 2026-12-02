@@ -80,34 +80,52 @@
     if (!pages.length || !prevBtn || !nextBtn) return;
 
     var currentIndex = 0;
+    var dotsWrap = pager.querySelector('.card-pager-dots');
+    if (!dotsWrap) {
+      dotsWrap = document.createElement('div');
+      dotsWrap.className = 'card-pager-dots';
+      dotsWrap.setAttribute('role', 'tablist');
+      pager.appendChild(dotsWrap);
+    }
 
-    function updateArrows() {
+    function pageWidth() {
+      return viewport.clientWidth || 1;
+    }
+
+    function renderDots() {
+      dotsWrap.innerHTML = '';
+      pages.forEach(function (_, i) {
+        var dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'card-pager-dot' + (i === currentIndex ? ' active' : '');
+        dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+        dot.addEventListener('click', function () { goToPage(i); });
+        dotsWrap.appendChild(dot);
+      });
+    }
+
+    function updateUi() {
       prevBtn.disabled = currentIndex <= 0;
       nextBtn.disabled = currentIndex >= pages.length - 1;
+      var dots = dotsWrap.querySelectorAll('.card-pager-dot');
+      Array.prototype.forEach.call(dots, function (dot, i) {
+        dot.classList.toggle('active', i === currentIndex);
+      });
     }
 
     function goToPage(index) {
       currentIndex = Math.max(0, Math.min(index, pages.length - 1));
-      var target = pages[currentIndex];
-      if (target) viewport.scrollTo({ left: target.offsetLeft, behavior: 'smooth' });
-      updateArrows();
+      viewport.scrollTo({ left: currentIndex * pageWidth(), behavior: 'smooth' });
+      updateUi();
     }
 
     function syncFromScroll() {
-      var scrollLeft = viewport.scrollLeft;
-      var closest = 0;
-      var minDiff = Infinity;
-      pages.forEach(function (page, i) {
-        var diff = Math.abs(page.offsetLeft - scrollLeft);
-        if (diff < minDiff) {
-          minDiff = diff;
-          closest = i;
-        }
-      });
-      currentIndex = closest;
-      updateArrows();
+      var closest = Math.round(viewport.scrollLeft / pageWidth());
+      currentIndex = Math.max(0, Math.min(closest, pages.length - 1));
+      updateUi();
     }
 
+    renderDots();
     prevBtn.addEventListener('click', function () { goToPage(currentIndex - 1); });
     nextBtn.addEventListener('click', function () { goToPage(currentIndex + 1); });
     viewport.addEventListener('scroll', syncFromScroll, { passive: true });

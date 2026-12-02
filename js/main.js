@@ -77,7 +77,7 @@
     var prevBtn = pager.querySelector('.card-pager-arrow.prev');
     var nextBtn = pager.querySelector('.card-pager-arrow.next');
     var pages = Array.prototype.slice.call(viewport.querySelectorAll('.card-pager-page'));
-    if (!pages.length || !prevBtn || !nextBtn) return;
+    if (!pages.length) return;
 
     var currentIndex = 0;
     var dotsWrap = pager.querySelector('.card-pager-dots');
@@ -105,8 +105,8 @@
     }
 
     function updateUi() {
-      prevBtn.disabled = currentIndex <= 0;
-      nextBtn.disabled = currentIndex >= pages.length - 1;
+      if (prevBtn) prevBtn.disabled = currentIndex <= 0;
+      if (nextBtn) nextBtn.disabled = currentIndex >= pages.length - 1;
       var dots = dotsWrap.querySelectorAll('.card-pager-dot');
       Array.prototype.forEach.call(dots, function (dot, i) {
         dot.classList.toggle('active', i === currentIndex);
@@ -126,8 +126,8 @@
     }
 
     renderDots();
-    prevBtn.addEventListener('click', function () { goToPage(currentIndex - 1); });
-    nextBtn.addEventListener('click', function () { goToPage(currentIndex + 1); });
+    if (prevBtn) prevBtn.addEventListener('click', function () { goToPage(currentIndex - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { goToPage(currentIndex + 1); });
     viewport.addEventListener('scroll', syncFromScroll, { passive: true });
     window.addEventListener('resize', function () { goToPage(currentIndex); });
     goToPage(0);
